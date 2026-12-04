@@ -1,31 +1,65 @@
 <html>
 	<body>
 	<?php
+
+		ini_set('display_errors', 1);
+		ini_set('display_startup_errors', 1);
+		error_reporting(E_ALL);
+
+
 		$conn = mysqli_connect("localhost", "root", "", "taft-a-teria");
-        if (!$conn)
+        
+		if (!$conn)
 		{
-			die("Connection faild: " .mysqli_connect_error());
+			die("Connection failed: " .mysqli_connect_error());
         }
 
+		echo "Connected to database successfully!<br><br>";
+
+		// review table
         $table_creation1 = "CREATE TABLE IF NOT EXISTS reviews (
         	place_id INT PRIMARY KEY,
-        	Name VARCHAR(50),
-        	Address VARCHAR(100) UNIQUE,
+        	Name VARCHAR(50) NOT NULL,
+        	Address VARCHAR(100) UNIQUE NOT NULL,
 
         	cumulative_taste_score INT DEFAULT 0,
         	total_taste_reviewers INT DEFAULT 1,
         	taste_rating FLOAT DEFAULT 0,
 
         	cumulative_value_score INT DEFAULT 0,
+			total_value_reviewers INT DEFAULT 1,
         	value_rating FLOAT DEFAULT 0,
 
         	cumulative_exp_score INT DEFAULT 0,
+			total_exp_reviewers INT DEFAULT 1,
         	exp_rating FLOAT DEFAULT 0
         )";
+		
+        if (mysqli_query($conn, $table_creation1)) {
+	    echo "Reviews table created successfully!<br><br>";
+		} else {
+		    die("Reviews table creation failed: " . mysqli_error($sqlConnect));
+		}
+		
+		
+		// users table
+		$table_creation2 = "CREATE TABLE IF NOT EXISTS users (
+		    ID INT PRIMARY KEY,
+		    password_hash CHAR(64) NOT NULL,
+		    salt CHAR(32) NOT NULL,
+		    reviewed TEXT
+		)";
+		
+		if (mysqli_query($sqlConnect, $table_creation2)) {
+		    echo "Users table created successfully!<br><br>";
+		} else {
+		    die("Users table creation failed: " . mysqli_error($sqlConnect));
+		}
+	
+	
+	// Close connection
+	mysqli_close($conn);
 
-        
-
-        ?>
-
+    ?>
     </body>
 </html>
