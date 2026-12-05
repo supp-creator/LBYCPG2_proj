@@ -14,7 +14,6 @@
 			die("Connection failed: " .mysqli_connect_error());
         }
 
-		echo "Connected to database successfully!<br><br>";
 
 		// review table
         $table_creation1 = "CREATE TABLE IF NOT EXISTS reviews (
@@ -56,7 +55,21 @@
 		    die("Users table creation failed: " . mysqli_error($sqlConnect));
 		}
 	
-	
+
+        $table1 = mysqli_query($conn, "SELECT Name, Address FROM reviews");
+
+        if ($table1 > 0) {
+            echo '<ol>';
+        while ($entries = mysqli_fetch_array($table1)) {
+            echo "<li>$entries[Name]<br>$entries[Address]<li>";
+        } 
+        echo '</ol>';
+        } else {
+            echo "No reviews yet :(";
+        }
+        
+        
+        
 	// Close connection
 	mysqli_close($conn);
 
