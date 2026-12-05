@@ -61,7 +61,11 @@
         if ($table1 > 0) {
             echo '<ol>';
         while ($entries = mysqli_fetch_array($table1)) {
-            echo "<li>$entries[Name]<br>$entries[Address]<li>";
+        echo "<li>
+                <span class='name'>$entries[Name]</span>
+                <br>
+                <span class='address'>$entries[Address]</span>
+              <li>";
         } 
         echo '</ol>';
         } else {

@@ -1,0 +1,15 @@
+li {
+    border-top: 1px solid #CBCBCB;
+    border-bottom: 1px solid #CBCBCB;
+}
+
+.name {
+    font-size: 18px;
+    color: #1A1E2B;
+}
+
+.address {
+    font-size: 14px;
+    color: #CBCBCB;
+
+}
