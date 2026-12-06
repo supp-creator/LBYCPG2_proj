@@ -8,7 +8,7 @@
         error_reporting(E_ALL);
 
         // Connect database
-        $sqlConnect = mysqli_connect("localhost", "root", "", "taft_a_teria");
+        $sqlConnect = mysqli_connect("localhost", "root", "", "taft-a-teria");
 
         if (!$sqlConnect) {
             die("Can't connect to the database: " . mysqli_connect_error());
