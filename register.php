@@ -1,116 +1,123 @@
 <html>
-<body>
+    <body>
 
-<?php
+        <?php
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+        ini_set("display_errors", 1);
+        ini_set("display_startup_errors", 1);
+        error_reporting(E_ALL);
 
+        // Connect database
+        $sqlConnect = mysqli_connect("localhost", "root", "", "taft_a_teria");
 
-// Connect database
-$sqlConnect = mysqli_connect("localhost", "root", "", "taft_a_teria");
-if (!$sqlConnect) {
-    die("Can't connect to the database: " . mysqli_connect_error());
-}
+        if (!$sqlConnect) {
+            die("Can't connect to the database: " . mysqli_connect_error());
+        }
 
+		// users table
+		$table_creation2 = "CREATE TABLE IF NOT EXISTS users (
+		    ID INT PRIMARY KEY,
+		    password_hash CHAR(64) NOT NULL,
+		    salt CHAR(32) NOT NULL,
+		    reviewed TEXT
+		)";
+		
+        
+        if (!(mysqli_query($sqlConnect, $table_creation2))) {
+            die("Users table creation failed: " .mysqli_error($sqlConnect));
+        }
 
-// registration
-if (isset($_POST['submit'])) {
+        // registration
+        if (isset($_POST['submit'])) {
 
-    $student_ID = $_POST['id'];
-    $passwd = $_POST['passwd'];
-
-
-    //check for 8 digits
-    if (!preg_match("/^[0-9]{8}$/", $student_ID)) {
-        die("Invalid ID: ID must contain exactly 8 digits.");
-    }
-
-
-    // ID with modulo-11 algorithm
-    $sum = 0;
-
-    for ($i = 0; $i < 8; $i++) {
-        $digit = (int) $student_ID[$i];
-        $sum += $digit * (8 - $i);
-    }
+            $student_ID = $_POST['id'];
+            $passwd = $_POST['passwd'];
 
 
-    if ($sum % 11 != 0) {
-        die("Invalid DLSU ID number.");
-    }
+            //check for 8 digits
+            if (!preg_match("/^[0-9]{8}$/", $student_ID)) {
+                die("Invalid ID.");
+            }
 
 
-    if (empty($passwd)) {
-        die("Password cannot be empty.");
-    }
+            // ID with modulo-11 algorithm
+            $sum = 0;
+
+            for ($i = 0; $i < 8; $i++) {
+                $digit = (int) $student_ID[$i];
+                $sum += $digit * (8 - $i);
+            }
 
 
-    // Check 4 dupes
-    $sql = "SELECT ID FROM users WHERE ID = ?";
-    $stmt = mysqli_prepare($sqlConnect, $sql);
-
-    if (!$stmt) {
-        die("Prepare failed: " . mysqli_error($sqlConnect));
-    }
-
-    $ID = (int) $student_ID;
-
-    mysqli_stmt_bind_param($stmt, "i", $ID);
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_store_result($stmt);
+            if ($sum % 11 != 0) {
+                die("Invalid DLSU ID number.");
+            }
 
 
-    if (mysqli_stmt_num_rows($stmt) > 0) {
-        die("Registration failed: ID already exists.");
-    }
-    mysqli_stmt_close($stmt);
+            if (empty($passwd)) {
+                die("Password cannot be empty.");
+            }
 
 
-    // 128-bit random salt
-    $salt = bin2hex(random_bytes(16));
+            // Check for dupes
+            $sql = "SELECT ID FROM users WHERE ID = ?";
+            $stmt = mysqli_prepare($sqlConnect, $sql);
+
+            if (!$stmt) {
+                die("Prepare failed: " . mysqli_error($sqlConnect));
+            }
+
+            $ID = (int) $student_ID;
+
+            mysqli_stmt_bind_param($stmt, "i", $ID);
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_store_result($stmt);
 
 
-    //SHA-256 password hash
-    $password_hash = hash("sha256", $passwd . $salt);
+            if (mysqli_stmt_num_rows($stmt) > 0) {
+                die("Registration failed: ID already exists.");
+            }
+            mysqli_stmt_close($stmt);
 
 
-    // Insert into database
-    $sql = "INSERT INTO users
-            (ID, password_hash, salt, reviewed)
-            VALUES (?, ?, ?, '')";
-
-    $stmt = mysqli_prepare($sqlConnect, $sql);
-
-    if (!$stmt) {
-        die("Prepare failed: " . mysqli_error($sqlConnect));
-    }
-
-    mysqli_stmt_bind_param(
-        $stmt,
-        "iss",
-        $ID,
-        $password_hash,
-        $salt
-    );
+            // 128-bit random salt
+            $salt = bin2hex(random_bytes(16));
 
 
-    if (mysqli_stmt_execute($stmt)) {
-
-        echo "Registration successful!";
-    } else {
-
-        echo "Registration failed: " . mysqli_stmt_error($stmt);
-    }
-    mysqli_stmt_close($stmt);
-}
+            //SHA-256 password hash
+            $password_hash = hash("sha256", $passwd . $salt);
 
 
-//Close connection
-mysqli_close($sqlConnect);
+            // Insert into database
+            $sql = "INSERT INTO users
+                    (ID, password_hash, salt, reviewed)
+                    VALUES (?, ?, ?, '')";
 
-?>
+            $stmt = mysqli_prepare($sqlConnect, $sql);
 
-</body>
+            if (!$stmt) {
+                die("Prepare failed: " . mysqli_error($sqlConnect));
+            }
+
+            mysqli_stmt_bind_param(
+                $stmt,
+                "iss",
+                $ID,
+                $password_hash,
+                $salt
+            );
+
+
+            if (mysqli_stmt_execute($stmt)) {
+
+                echo "Registration successful!";
+            } else {
+
+                echo "Registration failed: " . mysqli_stmt_error($stmt);
+            }
+            mysqli_stmt_close($stmt);
+        }
+        mysqli_close($sqlConnect);
+    ?>
+    </body>
 </html>
