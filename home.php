@@ -64,13 +64,13 @@ if (!$result) {
             echo "<h3>" . htmlspecialchars($row['Name']) . "</h3>";
             echo "Address: " . htmlspecialchars($row['Address']);
             echo "<br><br>";
-            echo "Taste Rating: " . $row['taste_rating'];
+            echo "Taste: " . $row['taste_rating'];
             echo "<br>";
-            echo "Value Rating: " . $row['value_rating'];
+            echo "Value: " . $row['value_rating'];
             echo "<br>";
-            echo "Experience Rating: " . $row['exp_rating'];
+            echo "Experience: " . $row['exp_rating'];
             echo "<br><br>";
-            echo "Number of Reviewers: " . $row['total_taste_reviewers'];
+            echo "Total Reviewers: " . $row['total_reviewers'];
             echo "<br><br>";
 
             // Review only for logged-in users
