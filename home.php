@@ -6,7 +6,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 session_start();
 
-$sqlConnect = mysqli_connect("localhost", "root", "", "taft_a_teria");
+$sqlConnect = mysqli_connect("localhost", "root", "", "taft-a-teria");
 
 if (!$sqlConnect) {
     die("Can't connect to the database: " . mysqli_connect_error());
