@@ -21,9 +21,27 @@
 		    salt CHAR(32) NOT NULL,
 		    reviewed TEXT
 		)";
+        
+		if (!(mysqli_query($sqlConnect, $table_creation2))) {
+            die("Users table creation failed: " .mysqli_error($sqlConnect));
+        }
+
+		// reviews table
+		$table_creation3 = "CREATE TABLE IF NOT EXISTS user_reviews (
+		    user_ID INT NOT NULL,
+		    place_id INT NOT NULL,
+		    taste INT NOT NULL,
+		    value INT NOT NULL,
+		    experience INT NOT NULL,
+		
+		    PRIMARY KEY (user_ID, place_id),
+		
+		    FOREIGN KEY (user_ID) REFERENCES users(ID),
+		    FOREIGN KEY (place_id) REFERENCES reviews(place_id)
+		)";
 		
         
-        if (!(mysqli_query($sqlConnect, $table_creation2))) {
+        if (!(mysqli_query($sqlConnect, $table_creation3))) {
             die("Users table creation failed: " .mysqli_error($sqlConnect));
         }
 
