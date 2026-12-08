@@ -23,6 +23,28 @@ if (!isset($_SESSION['user_ID']) || !isset($_SESSION['place_ID'])) {
 $user_ID = $_SESSION['user_ID'];
 $place_ID = $_SESSION['place_ID'];
 
+// if user already reviewed
+$sql = "SELECT reviewed FROM users WHERE ID = ?";
+$stmt = mysqli_prepare($sqlConnect, $sql);
+
+mysqli_stmt_bind_param($stmt, "i", $user_ID);
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
+$user = mysqli_fetch_assoc($result);
+
+mysqli_stmt_close($stmt);
+
+if (!$user) {
+    die("User not found.");
+}
+
+$reviewed_list = array_filter(explode(",", $user['reviewed']));
+
+if (in_array((string)$place_ID, $reviewed_list, true)) {
+    die("You have already reviewed this establishment.");
+}
+
 $taste = (int)$_POST['taste'];
 $value = (int)$_POST['value'];
 $experience = (int)$_POST['experience'];
