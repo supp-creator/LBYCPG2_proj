@@ -13,7 +13,6 @@
 			die("Connection failed: " .mysqli_connect_error());
         }
 
-
 		// review table
         $table_creation1 = "CREATE TABLE IF NOT EXISTS reviews (
         	place_id INT PRIMARY KEY,
