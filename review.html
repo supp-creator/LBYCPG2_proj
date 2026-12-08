@@ -1,0 +1,29 @@
+<html>
+<head>
+    <title>Taft-a-teria Review</title>
+</head>
+<body>
+    <h1>Taft-a-teria</h1>
+    <h2>Review Establishment</h2>
+    <form action="submit_review.php" method="post">
+        Taste:
+        <br>
+        <input type="number" name="taste" min="1" max="5" required>
+        <br><br>
+
+        Value:
+        <br>
+        <input type="number" name="value" min="1" max="5" required>
+        <br><br>
+
+        Experience:
+        <br>
+        <input type="number" name="experience" min="1" max="5" required>
+        <br><br>
+
+        <input type="submit" name="submit" value="Submit Review">
+    </form>
+    <br>
+    <a href="home.php">Back to Home</a>
+</body>
+</html>
