@@ -31,10 +31,13 @@
                 $check = hash("sha256", $passwd .$user['salt']);
             
                 if (hash_equals($user['password_hash'], $check)) {
-                    $_SERVER["ID"] = $user['ID'];
-                    echo "<h2>Login Successful</h2>";
-                    echo "<a href='index.html'>Back</a>";
-                } else {
+				    $_SESSION['user_ID'] = $user['ID'];
+				
+				    header("Location: home.php");
+				    exit;
+				}
+					
+				else {
                     echo "<p>Incorrect password.</p>";
                 }
             } else {
