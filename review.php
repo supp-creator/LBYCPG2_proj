@@ -79,6 +79,7 @@ if (isset($_POST['submit'])) {
     header("Location: SubmitReview.php");
     exit;
 }
+$_SESSION['show_review_form'] = true;
 header("Location: review.html");
 exit;
 ?>
