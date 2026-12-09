@@ -7,9 +7,9 @@ if (!isset($_SESSION['user_ID'])) {
 ?>
 <html>
     <body>
-        <h1>Add a Place</h1>
+        <h1>Recommend an Establishment</h1>
 
-        <form action="add_place.php" method="post">
+        <form action="recommend.php" method="post">
             Place Name:
             <br>
             <input type="text" name="name" maxlength="50" required><br>
@@ -65,7 +65,7 @@ if (!isset($_SESSION['user_ID'])) {
                 die("Place name and address are required.");
             }
 
-            // check duplicate address
+            // checks for duplicate address
             $sql = "SELECT place_id FROM reviews WHERE Address = ?";
             $stmt = mysqli_prepare($sqlConnect, $sql);
 
@@ -100,7 +100,7 @@ if (!isset($_SESSION['user_ID'])) {
 
             if (mysqli_stmt_execute($stmt)) {
                 echo "<p>Place added!</p>";
-                echo "<a href='place.php?id=" . $place_id . "'>Go to place</a>";
+                echo "<a href='home.php'>Back to Home</a>";
             } else {
                 echo "Failed to add place: " . mysqli_stmt_error($stmt);
             }

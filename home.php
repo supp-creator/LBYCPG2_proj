@@ -46,7 +46,7 @@ session_start();
 	else {
         echo "You are browsing as a guest.";
         echo "<br><br>";
-        echo "<a href='index.html'>Login</a>";
+        echo "<a href='login.html'>Login</a>";
         echo " | ";
         echo "<a href='register.html'>Register</a>";
     }

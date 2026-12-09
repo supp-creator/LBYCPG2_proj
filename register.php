@@ -42,7 +42,7 @@
 		
         
         if (!(mysqli_query($sqlConnect, $table_creation3))) {
-            die("Users table creation failed: " .mysqli_error($sqlConnect));
+            die("User reviews table creation failed: " .mysqli_error($sqlConnect));
         }
 
         // registration
