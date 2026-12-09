@@ -68,11 +68,14 @@
 
 
             if ($sum % 11 != 0) {
+                echo "<a href='index.html'>Back to Home</a><br><br>";
                 die("Invalid DLSU ID number.");
             }
 
 
-            if (empty($passwd)) {
+        if (empty($passwd)) {
+            
+                echo "<a href='index.html'>Back to Home</a><br><br>";
                 die("Password cannot be empty.");
             }
 
@@ -82,6 +85,7 @@
             $stmt = mysqli_prepare($sqlConnect, $sql);
 
             if (!$stmt) {
+                echo "<a href='index.html'>Back to Home</a><br><br>";
                 die("Prepare failed: " . mysqli_error($sqlConnect));
             }
 
@@ -93,6 +97,7 @@
 
 
             if (mysqli_stmt_num_rows($stmt) > 0) {
+                echo "<a href='index.html'>Back to Home</a><br><br>";
                 die("Registration failed: ID already exists.");
             }
             mysqli_stmt_close($stmt);
@@ -114,6 +119,7 @@
             $stmt = mysqli_prepare($sqlConnect, $sql);
 
             if (!$stmt) {
+                echo "<a href='index.html'>Back to Home</a><br><br>";
                 die("Prepare failed: " . mysqli_error($sqlConnect));
             }
 
@@ -129,9 +135,11 @@
             if (mysqli_stmt_execute($stmt)) {
 
                 echo "Registration successful!";
+                echo "<br><br><a href='index.html'>Back to Home</a>";
             } else {
 
                 echo "Registration failed: " . mysqli_stmt_error($stmt);
+                echo "<br><br><a href='index.html'>Back to Home</a>";
             }
             mysqli_stmt_close($stmt);
         }
